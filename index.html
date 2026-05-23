@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="TaskMaster — Premium Task Manager">
+  <title>TaskMaster — Productivity, refined.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div id="app">
+
+    <!-- TELA 0: DASHBOARD (Tela inicial) -->
+    <div id="dashboard-screen" class="screen active">
+      <div class="header">
+        <h1 class="header-title">Dashboard</h1>
+      </div>
+      <div class="screen-content" id="dashboard-content"></div>
+    </div>
+
+    <!-- TELA 1: CONFIGURAÇÕES (Listas) -->
+    <div id="settings-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Configurações</h1>
+      </div>
+      <div class="screen-content" id="settings-content"></div>
+    </div>
+
+    <!-- TELA 2: VISÃO GERAL -->
+    <div id="overview-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Visão Geral</h1>
+      </div>
+      <div class="screen-content" id="overview-content"></div>
+    </div>
+
+    <!-- TELA 3: KANBAN 1 -->
+    <div id="kanban1-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Kanban · Sublistas</h1>
+      </div>
+      <div class="screen-content" id="kanban1-content"></div>
+    </div>
+
+    <!-- TELA 4: KANBAN 2 -->
+    <div id="kanban2-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Kanban · Status</h1>
+      </div>
+      <div class="screen-content" id="kanban2-content"></div>
+    </div>
+
+    <!-- TELA 5: CADERNO -->
+    <div id="notebook-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Caderno</h1>
+      </div>
+      <div class="screen-content" id="notebook-content"></div>
+    </div>
+
+    <!-- TELA 6: CONCLUÍDAS -->
+    <div id="completed-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Concluídas</h1>
+      </div>
+      <div class="screen-content" id="completed-content"></div>
+    </div>
+
+    <!-- TELA 7: CALENDÁRIO -->
+    <div id="calendar-screen" class="screen">
+      <div class="header">
+        <h1 class="header-title">Calendário</h1>
+      </div>
+      <div class="screen-content" id="calendar-content">
+        <div class="calendar-tabs">
+          <button class="calendar-tab-btn active" data-tab="today">Hoje</button>
+          <button class="calendar-tab-btn" data-tab="week">7 Dias</button>
+          <button class="calendar-tab-btn" data-tab="month">Mês</button>
+        </div>
+        <div id="calendar-today" class="calendar-view active"></div>
+        <div id="calendar-week" class="calendar-view"></div>
+        <div id="calendar-month" class="calendar-view"></div>
+      </div>
+    </div>
+
+    <!-- Detalhe da Lista -->
+    <div id="list-detail-screen" class="screen">
+      <div class="header">
+        <button class="header-back" id="back-btn" aria-label="Voltar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="header-title" id="list-detail-title">Lista</h1>
+      </div>
+      <div class="screen-content" id="list-detail-content"></div>
+    </div>
+
+    <!-- Tarefas da Sublista -->
+    <div id="sublist-tasks-screen" class="screen">
+      <div class="header">
+        <button class="header-back" id="back-btn-sublist" aria-label="Voltar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="header-title" id="sublist-tasks-title">Tarefas</h1>
+      </div>
+      <div class="screen-content" id="sublist-tasks-content"></div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+      <button class="nav-button active" data-screen="dashboard" title="Dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <span class="nav-label">Início</span>
+      </button>
+      <button class="nav-button" data-screen="settings" title="Configurações">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span class="nav-label">Config</span>
+      </button>
+      <button class="nav-button" data-screen="overview" title="Visão Geral">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        <span class="nav-label">Geral</span>
+      </button>
+      <button class="nav-button" data-screen="kanban1" title="Kanban por Sublista">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1.5"/><rect x="11" y="4" width="6" height="10" rx="1.5"/><rect x="19" y="4" width="2" height="13" rx="1"/></svg>
+        <span class="nav-label">Kanban 1</span>
+      </button>
+      <button class="nav-button" data-screen="kanban2" title="Kanban por Status">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="5" height="14" rx="1.5"/></svg>
+        <span class="nav-label">Kanban 2</span>
+      </button>
+      <button class="nav-button" data-screen="notebook" title="Caderno">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M9 7h7M9 11h7M9 15h5"/></svg>
+        <span class="nav-label">Caderno</span>
+      </button>
+      <button class="nav-button" data-screen="calendar" title="Calendário">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>
+        <span class="nav-label">Agenda</span>
+      </button>
+      <button class="nav-button" data-screen="completed" title="Concluídas">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        <span class="nav-label">Feitas</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAIS -->
+  <div id="list-modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="list-modal-title">Criar Lista</h2>
+        <button class="modal-close" id="list-close-btn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <label for="list-input">Nome da Lista</label>
+        <input type="text" id="list-input" placeholder="Digite o nome da lista..." data-list-id="">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="list-close-btn-footer">Cancelar</button>
+        <button class="btn-primary" id="list-save-btn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sublist-modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="sublist-modal-title">Criar Sublista</h2>
+        <button class="modal-close" id="sublist-close-btn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <label for="sublist-input">Nome da Sublista</label>
+        <input type="text" id="sublist-input" placeholder="Digite o nome da sublista..." data-sublist-id="">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="sublist-close-btn-footer">Cancelar</button>
+        <button class="btn-primary" id="sublist-save-btn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="task-modal-overlay" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="task-modal-title">Criar Tarefa</h2>
+        <button class="modal-close" id="task-close-btn" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="task-input-id" value="">
+
+        <label for="task-input-title">Título da Tarefa</label>
+        <input type="text" id="task-input-title" placeholder="Digite o título da tarefa...">
+
+        <label for="task-input-priority">Prioridade</label>
+        <select id="task-input-priority">
+          <option value="low">Baixa</option>
+          <option value="medium">Média</option>
+          <option value="high">Alta</option>
+        </select>
+
+        <label for="task-input-status">Status</label>
+        <select id="task-input-status">
+          <option value="todo">A Fazer</option>
+          <option value="in-progress">Em Andamento</option>
+          <option value="done">Concluída</option>
+        </select>
+
+        <label for="task-input-date">Data de Vencimento</label>
+        <input type="date" id="task-input-date" class="datetime-input">
+
+        <label for="task-input-time">Horário (opcional)</label>
+        <input type="time" id="task-input-time" class="datetime-input">
+
+        <label>Importância</label>
+        <button type="button" id="task-input-flagged-btn" class="flag-toggle" aria-pressed="false">
+          <span class="flag-toggle-icon">🚩</span>
+          <span class="flag-toggle-text">Sinalizar como importante</span>
+        </button>
+        <input type="hidden" id="task-input-flagged" value="false">
+
+        <label for="task-input-note">Nota (Detalhes)</label>
+        <textarea id="task-input-note" placeholder="Adicione detalhes ou notas sobre a tarefa..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="task-close-btn-footer">Cancelar</button>
+        <button class="btn-primary" id="task-save-btn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/app/sw.js').catch(err => {
+        console.log('SW registration failed:', err);
+      });
+    }
+  </script>
+</body>
+</html>
